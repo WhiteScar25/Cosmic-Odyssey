@@ -446,7 +446,7 @@ nav.tabs button{transition:color .15s}nav.tabs button:hover{color:#fff}
     <button role="tab" data-act="tab" data-tab="coll" aria-selected="false">Database</button>
     <button role="tab" data-act="tab" data-tab="prof" aria-selected="false">Profile</button>
     <button role="tab" data-act="tab" data-tab="hist" aria-selected="false">History</button>
-    <button role="tab" data-act="tab" data-tab="admin" data-sub="save" aria-selected="false">Progress</button>
+    <button role="tab" data-act="tab" data-tab="admin" aria-selected="false">Admin</button>
   </nav>
   <div class="notice" id="sample-note" hidden>
     <span>Sample roster: 100 invented characters, so the odds can be tested now.</span>
@@ -588,19 +588,43 @@ nav.tabs button{transition:color .15s}nav.tabs button:hover{color:#fff}
     <div id="a-rules" hidden></div>
 
     <div id="a-save" hidden>
+         <div class="two">
+        <div class="card-box">
+          <h2 class="sec">Where things are kept</h2>
+          <p class="small" id="sync-status" style="margin-bottom:8px"></p>
+          <p class="small muted" id="img-status"></p>
+        </div>
+        <div class="card-box">
+          <h2 class="sec">Publish to GitHub</h2>
+          <p class="muted small" style="margin-bottom:8px">Download the file for what you changed, then upload it to your repository. Everyone gets it the next time they open the page. Settings holds the rules, prices, stats, info texts and banners.</p>
+          <div class="row"><button class="btn" data-act="gh-dl" data-file="characters">characters.json</button><button class="btn" data-act="gh-dl" data-file="paths">paths.json</button><button class="btn" data-act="gh-dl" data-file="elements">elements.json</button><button class="btn" data-act="gh-dl" data-file="bonds">bonds.json</button><button class="btn" data-act="gh-dl" data-file="settings">settings.json</button></div>
+        </div>
+        <div class="card-box">
+          <h2 class="sec">Back up your progress</h2>
+          <p class="muted small" style="margin-bottom:8px">Copy this text to keep a backup or move to another device. Pictures are not inside it, they stay where the status says.</p>
+          <textarea id="save-out" rows="5" readonly aria-label="Save data"></textarea>
+          <div class="row" style="margin-top:10px"><button class="btn" data-act="copy-save">Copy save</button></div>
+        </div>
+        <div class="card-box">
+          <h2 class="sec">Load a backup</h2>
+          <textarea id="save-in" rows="5" placeholder="Paste save text here" aria-label="Paste save data"></textarea>
+          <div class="row" style="margin-top:10px"><button class="btn" data-act="load-save">Load save</button></div>
+          <p class="small" id="load-msg" style="margin-top:8px"></p>
+        </div>
+        <div class="card-box">
+          <h2 class="sec">Testing</h2>
+          <p class="muted small" style="margin-bottom:10px">Gems normally come from passive income. Add some to run long pull tests.</p>
+          <div class="row"><button class="btn ghost" data-act="topup" data-n="16000">+16,000 gems</button><button class="btn ghost" data-act="topup" data-n="160000">+160,000 gems</button></div>
+          <h2 class="sec" style="margin-top:22px">Reset</h2>
+          <p class="muted small" style="margin-bottom:10px">Progress means gems, collection, pity and history. Rules, banners, roster and pictures stay.</p>
+          <div class="row"><button class="btn ghost" id="undo-btn" data-act="undo-reset">Undo last reset or load</button><button class="btn danger" data-act="reset-progress">Reset progress</button><button class="btn danger" data-act="reset-all">Reset everything</button></div>
+          <p class="small muted" id="undo-info" style="margin-top:8px"></p>
+        </div>
     <div class="two">
-
-    <div class="card-box">
-      <h2 class="sec">Back up your progress</h2>
-      <p class="muted small" style="margin-bottom:8px">
-        Copy this text to keep a backup or move to another device.
-        Pictures are not included.
-      </p>
-      <textarea id="save-out" rows="8" readonly aria-label="Save data"></textarea>
-      <div class="row" style="margin-top:10px">
-        <button class="btn" data-act="copy-save">Copy save</button>
       </div>
     </div>
+  </section>
+</div>
 
     <div class="card-box">
       <h2 class="sec">Load a backup</h2>
@@ -1009,7 +1033,7 @@ var pct = function (x, d) { return (x * 100).toFixed(d == null ? 2 : d) + '%'; }
 function withTimeout(p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); }
 
 var cfg, chars, banners, state, map, placeholder = true, setupAt = 0, dirty = false;
-var ui = { tab: 'pull', admin: 'save', shopTier: 'all', shopSub: 'chars', shopView: 'grid', shopPath: '', shopEl: '', adminBanner: 'standard',  banner: 'standard', collTier: 'all', collPath: '', collEl: '', modalChar: null, modalKind: null, modalDirty: false, infoEdit: false, profEdit: false };
+var ui = { tab: 'pull', admin: 'chars', shopTier: 'all', shopSub: 'chars', shopView: 'grid', shopPath: '', shopEl: '', adminBanner: 'standard',  banner: 'standard', collTier: 'all', collPath: '', collEl: '', modalChar: null, modalKind: null, modalDirty: false, infoEdit: false, profEdit: false };
 
 /* ================= images ================= */
 var Img = { urls: {}, refs: {}, mode: 'memory', assets: null, idb: null };
@@ -2011,7 +2035,7 @@ function renderAdminBanners() {
 }
 
 /* ================= tabs ================= */
-var TABS = ['info', 'pull', 'shop', 'coll', 'prof', 'hist', 'admin'], ADMIN = ['save'];
+var TABS = ['info', 'pull', 'shop', 'coll', 'prof', 'hist', 'admin'], ADMIN = ['chars', 'attrs', 'bonds', 'banners', 'shop', 'stats', 'rules', 'save'];
 function showTab(t) {
   ui.tab = t;
   TABS.forEach(function (k) { $('#p-' + k).hidden = k !== t; });
