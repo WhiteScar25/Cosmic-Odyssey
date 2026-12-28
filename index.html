@@ -1367,7 +1367,7 @@ function renderPull() {
     var cnt = {}; chars.forEach(function (c) { if (!c.limited) cnt[c.tier] = (cnt[c.tier] || 0) + 1; });
     fl = '<p class="muted">No featured characters. Every non-limited character can appear: ' + E.TIERS.map(function (t) { return (cnt[t] || 0) + ' ' + esc(label(t)); }).join(', ') + '.</p>';
   } else if (present.length === 1) fl = '<div class="flay one">' + group(present[0], 'xl') + '</div>';
-  else fl = '<div class="flay' + (feat[present[0]].filter(function (id) { return map[id] && map[id].tier === present[0]; }).length > 2 ? ' stack' : '') + '"><div class="fbig">' + group(present[0], 'xl') + '</div><div class="frest">' + group(present[1], 'md') + (present[2] ? group(present[2], 'sm') : '') + '</div></div>';
+  else fl = '<div class="flay' + (feat[present[0]].filter(function (id) { return map[id] && map[id].tier === present[0]; }).length >= 1 ? ' stack' : '') + '"><div class="fbig">' + group(present[0], 'xl') + '</div><div class="frest">' + group(present[1], 'md') + (present[2] ? group(present[2], 'sm') : '') + '</div></div>';
   var one = cfg.pullCost, ten = cfg.pullCost * 10;
   var art = bannerArt(b), topT = present[0] || 'legendary';
   $('#stage').innerHTML = '<div class="pullgrid">' +
