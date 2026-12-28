@@ -1,0 +1,204 @@
+{
+  "rules": {
+    "ver": 2,
+    "pullCost": 160,
+    "startGems": 3200,
+    "incomeBase": 40,
+    "incomeCapHours": 12,
+    "maxFragments": 6,
+    "tiers": {
+      "mythic": {
+        "label": "Empyrean",
+        "color": "#f0b73a",
+        "gems": 6,
+        "base": 0.0015,
+        "soft": 140,
+        "hard": 180,
+        "featureChance": 0.5
+      },
+      "legendary": {
+        "label": "Celestial",
+        "color": "#e45eff",
+        "gems": 5,
+        "base": 0.006,
+        "soft": 74,
+        "hard": 90,
+        "featureChance": 0.5
+      },
+      "epic": {
+        "label": "Astral",
+        "color": "#7126e0",
+        "gems": 4,
+        "base": 0.051,
+        "soft": 8,
+        "hard": 10,
+        "featureChance": 0.5
+      },
+      "rare": {
+        "label": "Nova",
+        "color": "#d9d6e8",
+        "gems": 3
+      }
+    },
+    "stardust": {
+      "mythic": 250,
+      "legendary": 100,
+      "epic": 40,
+      "rare": 10
+    },
+    "shopGems": {
+      "mythic": 40000,
+      "legendary": 16000,
+      "epic": 2400,
+      "rare": 600
+    },
+    "shopDust": {
+      "mythic": 800,
+      "legendary": 320,
+      "epic": 120,
+      "rare": 30
+    },
+    "shopFeatured": [],
+    "gemPacks": [
+      {
+        "id": "small",
+        "name": "Handful of gems",
+        "gems": 800
+      },
+      {
+        "id": "medium",
+        "name": "Pouch of gems",
+        "gems": 3200
+      },
+      {
+        "id": "large",
+        "name": "Chest of gems",
+        "gems": 8000
+      },
+      {
+        "id": "huge",
+        "name": "Vault of gems",
+        "gems": 16000
+      }
+    ],
+    "wikiPattern": "",
+    "infoShop": 1,
+    "infoV3": 1,
+    "stats": {
+      "mythic": {
+        "hp": 1800,
+        "atk": 250,
+        "def": 130,
+        "spd": 110
+      },
+      "legendary": {
+        "hp": 1400,
+        "atk": 200,
+        "def": 110,
+        "spd": 105
+      },
+      "epic": {
+        "hp": 1000,
+        "atk": 150,
+        "def": 90,
+        "spd": 100
+      },
+      "rare": {
+        "hp": 700,
+        "atk": 100,
+        "def": 70,
+        "spd": 95
+      }
+    },
+    "info": [
+      {
+        "title": "How a pull works",
+        "body": "Every pull costs **{pullCost} gems**. The game checks the top three tiers in order, highest first: **{mythic.name}** at {mythic.base}, **{legendary.name}** at {legendary.base} and **{epic.name}** at {epic.base}. If none of them hits, the pull is a **{rare.name}**."
+      },
+      {
+        "title": "Pity",
+        "body": "Each of the top three tiers counts the pulls since its last hit. The chance stays at its base rate until the soft pity pull, then climbs every pull until the hard pity pull, where it is certain.\n\n- **{legendary.name}**: soft pity {legendary.soft}, hard pity {legendary.hard}\n- **{mythic.name}**: soft pity {mythic.soft}, hard pity {mythic.hard}\n- **{epic.name}**: soft pity {epic.soft}, hard pity {epic.hard}\n\nA hit also resets every tier below it, so a higher hit counts as the lower guarantee too."
+      },
+      {
+        "title": "Featured characters",
+        "body": "On a banner with featured characters, a top-tier hit is a featured one {legendary.feature} of the time (set per tier in Rules). If it is not, the next hit of that tier is guaranteed to be a featured one. The banner shows a badge while that guarantee is waiting."
+      },
+      {
+        "title": "Pity pools",
+        "body": "Banners in the same pool share their counters and guarantees: {pools}. Change a banner's pool with Edit banner."
+      },
+      {
+        "title": "Limited characters",
+        "body": "Limited characters only appear on a banner that features them."
+      },
+      {
+        "title": "Fragments and stardust",
+        "body": "Every extra copy of a character adds a fragment, up to {maxFragments}. Copies after that turn into stardust ({mythic.stardust} for {mythic.name}, {legendary.stardust} for {legendary.name}, {epic.stardust} for {epic.name}, {rare.stardust} for {rare.name}). Stardust can be spent in the Shop."
+      },
+      {
+        "title": "Stats",
+        "body": "Every character has HP, ATK, DEF and SPD. The numbers depend on rarity and are set in Admin, Stats. Open a character in the Database to see them. They are not shown on the card."
+      },
+      {
+        "title": "Bonds",
+        "body": "A character can have up to {slots} bonds. A bond is a label with an icon and a colour. The bond icons show on the card, under the path and element. Bonds and who has them are set in Admin. The Profile tab counts how many characters you own of each bond."
+      },
+      {
+        "title": "Shop",
+        "body": "The Shop sells characters directly, for gems or for stardust. It lists every character that is not limited, and updates by itself when characters are added. {mythic.name} characters only show up when they are featured in Admin, Shop. A bought copy counts like a pulled copy: it gives a fragment, and a character with all its fragments cannot be bought again. Prices are set in Rules."
+      },
+      {
+        "title": "Free gems",
+        "body": "The Gems tab in the Shop hands out gem packs. They are free for now, since real money is not part of the simulator yet."
+      },
+      {
+        "title": "Gems",
+        "body": "You start with **{startGems} gems**. Passive income is **{income} gems per hour** and builds up for at most {incomeCap} hours before you collect it."
+      }
+    ],
+    "infoV4": 1
+  },
+  "banners": [
+    {
+      "id": "standard",
+      "name": "Wanderer's Path",
+      "blurb": "Permanent banner. Every non-limited character can appear.",
+      "group": "standard",
+      "featured": {
+        "mythic": [],
+        "legendary": [],
+        "epic": []
+      }
+    },
+    {
+      "id": "spotlight-1",
+      "name": "Spotlight",
+      "blurb": "A featured top character with featured companions.",
+      "group": "spotlight",
+      "featured": {
+        "mythic": [],
+        "legendary": [
+          "velvaria"
+        ],
+        "epic": [
+          "bellatrix",
+          "nysera",
+          "nyla"
+        ]
+      }
+    },
+    {
+      "id": "ascension-1",
+      "name": "Empyrean Ascension",
+      "blurb": "The only banner with a featured Empyrean. Has its own pity.",
+      "group": "ascension",
+      "featured": {
+        "mythic": [
+          "nexara"
+        ],
+        "legendary": [],
+        "epic": []
+      }
+    }
+  ]
+}
