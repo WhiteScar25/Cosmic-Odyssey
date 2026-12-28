@@ -1107,7 +1107,11 @@ function fixChar(c) {
 function mergeCfg(over) {
   over = over ? clone(over) : {};
   if (over.maxBond != null && over.maxFragments == null) over.maxFragments = over.maxBond;
-  delete over.maxBond; delete over.exchange; delete over.accounts;
+  delete over.maxBond;
+  delete over.exchange;
+  delete over.accounts;
+  delete over.paths;
+  delete over.elements;
   var c = deepMerge(E.defaultCfg(), over);
   if (!Array.isArray(c.info)) c.info = E.defaultInfo();
   var dflt = E.defaultInfo();
