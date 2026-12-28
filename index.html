@@ -431,6 +431,9 @@ nav.tabs button{transition:color .15s}nav.tabs button:hover{color:#fff}
 .hero-bg{will-change:transform}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-height:560px) and (orientation:landscape){.hero-fx{display:none}.hero-bg{animation:none}.bar i::after{animation:none}}
+body.unlocked #lockbox{display:none}
+body:not(.unlocked) #subtabs,body:not(.unlocked) .adm-only,body:not(.unlocked) #sample-note,
+body:not(.unlocked) [data-act="edit-char"],body:not(.unlocked) [data-act="info-edit"]{display:none!important}
 </style>
 </head>
 <body>
@@ -446,7 +449,7 @@ nav.tabs button{transition:color .15s}nav.tabs button:hover{color:#fff}
     <button role="tab" data-act="tab" data-tab="coll" aria-selected="false">Database</button>
     <button role="tab" data-act="tab" data-tab="prof" aria-selected="false">Profile</button>
     <button role="tab" data-act="tab" data-tab="hist" aria-selected="false">History</button>
-    <button role="tab" data-act="tab" data-tab="admin" aria-selected="false">Admin</button>
+    <button role="tab" data-act="tab" data-tab="admin" aria-selected="false">Progress</button>
   </nav>
   <div class="notice" id="sample-note" hidden>
     <span>Sample roster: 100 invented characters, so the odds can be tested now.</span>
@@ -521,6 +524,11 @@ nav.tabs button{transition:color .15s}nav.tabs button:hover{color:#fff}
   <section id="p-info" hidden></section>
 
   <section id="p-admin" hidden>
+    <div class="card-box" id="lockbox" style="margin-bottom:16px">
+      <h2 class="sec">Admin access</h2>
+      <div class="row"><input type="password" id="lock-code" placeholder="Code" aria-label="Admin code" autocomplete="off"><button class="btn" data-act="unlock">Unlock</button></div>
+      <p class="small" id="lock-msg" style="margin-top:8px;word-break:break-all"></p>
+    </div>
     <nav class="subtabs" id="subtabs" role="tablist" aria-label="Admin sections">
       <button role="tab" data-act="subtab" data-sub="chars" aria-selected="true">Characters</button>
       <button role="tab" data-act="subtab" data-sub="attrs" aria-selected="false">Paths &amp; elements</button>
@@ -589,12 +597,12 @@ nav.tabs button{transition:color .15s}nav.tabs button:hover{color:#fff}
 
     <div id="a-save" hidden>
          <div class="two">
-        <div class="card-box">
+        <div class="card-box adm-only">
           <h2 class="sec">Where things are kept</h2>
           <p class="small" id="sync-status" style="margin-bottom:8px"></p>
           <p class="small muted" id="img-status"></p>
         </div>
-        <div class="card-box">
+        <div class="card-box adm-only">
           <h2 class="sec">Publish to GitHub</h2>
           <p class="muted small" style="margin-bottom:8px">Download the file for what you changed, then upload it to your repository. Everyone gets it the next time they open the page. Settings holds the rules, prices, stats, info texts and banners.</p>
           <div class="row"><button class="btn" data-act="gh-dl" data-file="characters">characters.json</button><button class="btn" data-act="gh-dl" data-file="paths">paths.json</button><button class="btn" data-act="gh-dl" data-file="elements">elements.json</button><button class="btn" data-act="gh-dl" data-file="bonds">bonds.json</button><button class="btn" data-act="gh-dl" data-file="settings">settings.json</button></div>
@@ -612,12 +620,12 @@ nav.tabs button{transition:color .15s}nav.tabs button:hover{color:#fff}
           <p class="small" id="load-msg" style="margin-top:8px"></p>
         </div>
         <div class="card-box">
-          <h2 class="sec">Testing</h2>
-          <p class="muted small" style="margin-bottom:10px">Gems normally come from passive income. Add some to run long pull tests.</p>
-          <div class="row"><button class="btn ghost" data-act="topup" data-n="16000">+16,000 gems</button><button class="btn ghost" data-act="topup" data-n="160000">+160,000 gems</button></div>
+          <h2 class="sec adm-only">Testing</h2>
+          <p class="muted small adm-only" style="margin-bottom:10px">Gems normally come from passive income. Add some to run long pull tests.</p>
+          <<div class="row adm-only"><button class="btn ghost" data-act="topup" data-n="16000">+16,000 gems</button><button class="btn ghost" data-act="topup" data-n="160000">+160,000 gems</button></div>
           <h2 class="sec" style="margin-top:22px">Reset</h2>
           <p class="muted small" style="margin-bottom:10px">Progress means gems, collection, pity and history. Rules, banners, roster and pictures stay.</p>
-          <div class="row"><button class="btn ghost" id="undo-btn" data-act="undo-reset">Undo last reset or load</button><button class="btn danger" data-act="reset-progress">Reset progress</button><button class="btn danger" data-act="reset-all">Reset everything</button></div>
+          <div class="row"><button class="btn ghost" id="undo-btn" data-act="undo-reset">Undo last reset or load</button><button class="btn danger" data-act="reset-progress">Reset progress</button><button class="btn danger adm-only" data-act="reset-all">Reset everything</button></div>
           <p class="small muted" id="undo-info" style="margin-top:8px"></p>
         </div>
     <div class="two">
@@ -2030,7 +2038,23 @@ function showTab(t) {
   if (t === 'shop') renderShop(); if (t === 'prof') renderProfile();
   if (t === 'info') renderInfoTab(); if (t === 'admin') showAdmin(ui.admin);
 }
+var ADMIN_HASH = 'DeaMutatae';
+var unlocked = false;
+function tryUnlock() {
+  var code = $('#lock-code').value, msg = $('#lock-msg');
+  if (!code) return;
+  crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)).then(function (buf) {
+    var hash = Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    if (!ADMIN_HASH) { msg.textContent = 'Put this in ADMIN_HASH: ' + hash; return; }
+    if (hash !== ADMIN_HASH) { msg.textContent = 'Wrong code.'; return; }
+    unlocked = true; document.body.classList.add('unlocked');
+    $('#lock-code').value = ''; msg.textContent = '';
+    $('#tabs button[data-tab="admin"]').textContent = 'Admin';
+    showAdmin('chars');
+  });
+}
 function showAdmin(s) {
+  if (!unlocked) s = 'save';
   ui.admin = s;
   ADMIN.forEach(function (k) { $('#a-' + k).hidden = k !== s; });
   document.querySelectorAll('#subtabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.sub === s); });
@@ -2056,6 +2080,7 @@ document.addEventListener('click', function (e) {
   var a = el.dataset.act, id = el.dataset.id, kind = el.dataset.kind;
   switch (a) {
     case 'tab': if (el.dataset.sub) ui.admin = el.dataset.sub; showTab(el.dataset.tab); window.scrollTo(0, 0); break;
+    case 'unlock': tryUnlock(); break;
     case 'subtab': showAdmin(el.dataset.sub); break;
     case 'prof-edit': ui.profEdit = !ui.profEdit; renderProfile(); break;
     case 'prof-color': prof().color = el.dataset.color; save(); renderProfile(); break;
