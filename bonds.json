@@ -1,0 +1,182 @@
+[
+  {
+    "id": "empyrean",
+    "name": "Empyrean",
+    "color": "#c4dc6a"
+  },
+  {
+    "id": "planet-of-festivities",
+    "name": "Planet Of Festivities",
+    "color": "#6aa3dc"
+  },
+  {
+    "id": "xianzhou",
+    "name": "Xianzhou",
+    "color": "#dc6a82"
+  },
+  {
+    "id": "erase",
+    "name": "Erase",
+    "color": "#6adc74"
+  },
+  {
+    "id": "galactic-voyager",
+    "name": "Galactic Voyager",
+    "color": "#956adc"
+  },
+  {
+    "id": "bloodflame",
+    "name": "Bloodflame",
+    "color": "#dcb66a"
+  },
+  {
+    "id": "ipc",
+    "name": "IPC",
+    "color": "#6adcd7"
+  },
+  {
+    "id": "astropolis",
+    "name": "Astropolis",
+    "color": "#dc6ac0"
+  },
+  {
+    "id": "shield",
+    "name": "Shield",
+    "color": "#9edc6a"
+  },
+  {
+    "id": "synthesis",
+    "name": "Synthesis",
+    "color": "#6a7ddc"
+  },
+  {
+    "id": "evolution",
+    "name": "Evolution",
+    "color": "#dc796a"
+  },
+  {
+    "id": "intertwined-dreamscapes",
+    "name": "Intertwined Dreamscapes",
+    "color": "#6adc9a"
+  },
+  {
+    "id": "skill-points",
+    "name": "Skill Points",
+    "color": "#bb6adc"
+  },
+  {
+    "id": "express-cohort",
+    "name": "Express Cohort",
+    "color": "#dcdc6a"
+  },
+  {
+    "id": "phantasmoon-games",
+    "name": "Phantasmoon Games",
+    "color": "#6abbdc"
+  },
+  {
+    "id": "follow-up-atk",
+    "name": "Follow-up ATK",
+    "color": "#dc6a9a"
+  },
+  {
+    "id": "fortune",
+    "name": "Fortune",
+    "color": "#79dc6a"
+  },
+  {
+    "id": "cosmic-scholar",
+    "name": "Cosmic Scholar",
+    "color": "#7d6adc"
+  },
+  {
+    "id": "girls-band",
+    "name": "Girls Band",
+    "color": "#dc9e6a"
+  },
+  {
+    "id": "cerynth",
+    "name": "Cerynth",
+    "color": "#6adcc0"
+  },
+  {
+    "id": "energy",
+    "name": "Energy",
+    "color": "#dc6ad7"
+  },
+  {
+    "id": "day-demigod",
+    "name": "Day Demigod",
+    "color": "#b6dc6a"
+  },
+  {
+    "id": "night-demigod",
+    "name": "Night Demigod",
+    "color": "#6a95dc"
+  },
+  {
+    "id": "stellaron-hunters",
+    "name": "Stellaron Hunters",
+    "color": "#dc6a74"
+  },
+  {
+    "id": "veyrassa",
+    "name": "Veyrassa",
+    "color": "#6adc82"
+  },
+  {
+    "id": "heal",
+    "name": "Heal",
+    "color": "#a36adc"
+  },
+  {
+    "id": "elation",
+    "name": "Elation",
+    "color": "#dcc46a"
+  },
+  {
+    "id": "aha",
+    "name": "Aha",
+    "color": "#6ad3dc"
+  },
+  {
+    "id": "influence",
+    "name": "Influence",
+    "color": "#dc6ab1"
+  },
+  {
+    "id": "dot",
+    "name": "DoT",
+    "color": "#90dc6a"
+  },
+  {
+    "id": "high-cloud-quintet",
+    "name": "High Cloud Quintet",
+    "color": "#6a6fdc"
+  },
+  {
+    "id": "aoe-atk",
+    "name": "AoE ATK",
+    "color": "#dc876a"
+  },
+  {
+    "id": "debuff",
+    "name": "Debuff",
+    "color": "#6adca8"
+  },
+  {
+    "id": "hunger",
+    "name": "Hunger",
+    "color": "#c96adc"
+  },
+  {
+    "id": "holy-grail",
+    "name": "Holy Grail",
+    "color": "#cedc6a"
+  },
+  {
+    "id": "counter",
+    "name": "Counter",
+    "color": "#6aaddc"
+  }
+]
