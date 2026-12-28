@@ -88,7 +88,7 @@
 {"id":"nuptia","name":"Nuptia","tier":"rare","limited":false,"path":"nihility","element":"ice","desc":"","wiki":"","bonds":[]},
 {"id":"theresa","name":"Theresa","tier":"rare","limited":false,"path":"abundance","element":"fire","desc":"","wiki":"","bonds":[]},
 {"id":"carnelia","name":"Carnelia","tier":"rare","limited":false,"path":"preservation","element":"lightning","desc":"","wiki":"","bonds":[]},
-{"id":"azure","name":"Azure","tier":"rare","limited":false,"path":"harmony","element":"ice","desc":"","wiki":"","bonds":[]},
+{"id":"azure","name":"Azura","tier":"rare","limited":false,"path":"harmony","element":"ice","desc":"","wiki":"","bonds":[]},
 {"id":"tekla","name":"Tekla","tier":"rare","limited":false,"path":"hunt","element":"bloom","desc":"","wiki":"","bonds":[]},
 {"id":"maren","name":"Maren","tier":"rare","limited":false,"path":"erudition","element":"tide","desc":"","wiki":"","bonds":[]},
 {"id":"lumi","name":"Lumi","tier":"rare","limited":false,"path":"hunt","element":"ice","desc":"","wiki":"","bonds":[]},
