@@ -340,16 +340,24 @@
     "id": "banner-mxg2hgyg",
     "name": "My Little Pony Compagnions"
   },
-  {
-    "active": true,
-    "blurb": "Pick the featured characters.",
-    "featured": {
-      "epic": ["gwenore"],
-      "legendary": [],
-      "mythic": ["serilda", "hearthlorn"]
+    {
+      "id": "banner-my7groyq",
+      "name": "EverSea Adventures",
+      "blurb": "Pick the featured characters.",
+      "group": "banner-my7groyq",
+      "featured": {
+        "mythic": [
+          "serilda",
+          "hearthlorn"
+        ],
+        "legendary": [],
+        "epic": [
+          "gwenore"
+        ]
+      }
+    }
+  ]
+}
     },
-    "group": "banner-my48mx9a",
-    "id": "banner-my48mx9a",
-    "name": "EverSea Adventures"
   }
 ]
