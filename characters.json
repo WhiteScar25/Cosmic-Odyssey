@@ -179,7 +179,7 @@
 {"id":"oroboros","name":"Oroboros","tier":"mythic","limited":true,"path":"voracity","element":"ice","desc":"","wiki":"","bonds":["empyrean","hunger","erase"]},
 {"id":"ossyra","name":"Ossyra","tier":"mythic","limited":true,"path":"silence","element":"bloom","desc":"","wiki":"","bonds":["empyrean","galactic-voyager","holy-grail","counter"]},
 {"id":"aeon-of-adaptation","name":"Ada","tier":"legendary","limited":true,"path":"c-o-r-r-u-p-t-e-d","element":"c-o-r-r-u-p-t-e-d","desc":"","wiki":"","bonds":[]},
-{"id":"aeon-of-change","name":"Chan","tier":"legendary","limited":true,"path":"c-o-r-r-u-p-t-e-d","element":"c-o-r-r-u-p-t-e-d","desc":"","wiki":"","bonds":[]},
+{"id":"aeon-of-chance","name":"Chan","tier":"legendary","limited":true,"path":"c-o-r-r-u-p-t-e-d","element":"c-o-r-r-u-p-t-e-d","desc":"","wiki":"","bonds":[]},
 {"id":"aeon-of-chronology","name":"Chrono","tier":"legendary","limited":true,"path":"c-o-r-r-u-p-t-e-d","element":"c-o-r-r-u-p-t-e-d","desc":"","wiki":"","bonds":[]},
 {"id":"aeon-of-hierarchy","name":"Hiera","tier":"legendary","limited":true,"path":"c-o-r-r-u-p-t-e-d","element":"c-o-r-r-u-p-t-e-d","desc":"","wiki":"","bonds":[]},
 {"id":"aeon-of-magnetism","name":"Magne","tier":"legendary","limited":true,"path":"c-o-r-r-u-p-t-e-d","element":"c-o-r-r-u-p-t-e-d","desc":"","wiki":"","bonds":[]},
