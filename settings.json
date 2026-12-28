@@ -1,10 +1,10 @@
 {
   "rules": {
     "ver": 2,
-    "pullCost": 160,
-    "startGems": 3200,
-    "incomeBase": 40,
-    "incomeCapHours": 12,
+    "pullCost": 190,
+    "startGems": 2700,
+    "incomeBase": 900,
+    "incomeCapHours": 24,
     "maxFragments": 6,
     "tiers": {
       "mythic": {
