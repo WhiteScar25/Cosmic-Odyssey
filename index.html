@@ -708,8 +708,14 @@ nav.tabs button{transition:color .15s}nav.tabs button:hover{color:#fff}
         { id: 'allies', name: 'Allies', color: '#e8b53f' }
       ],
       info: defaultInfo(),
-      paths: DEFAULT_PATHS.map(function (n, i) { return { id: slug(n), name: n, color: autoColor(i) }; }),
-      elements: DEFAULT_ELEMENTS.map(function (e) { return { id: slug(e[0]), name: e[0], color: e[1] }; })
+paths: DEFAULT_PATHS.map(function (p, i) {
+  return typeof p === 'string'
+    ? { id: slug(p), name: p, color: autoColor(i) }
+    : { id: p.id || slug(p.name), name: p.name, color: p.color || autoColor(i) };
+elements: DEFAULT_ELEMENTS.map(function (e, i) {
+  return Array.isArray(e)
+    ? { id: slug(e[0]), name: e[0], color: e[1] }
+    : { id: e.id || slug(e.name), name: e.name, color: e.color || autoColor(i) }; })
     };
   }
 
@@ -988,9 +994,14 @@ nav.tabs button{transition:color .15s}nav.tabs button:hover{color:#fff}
     state.gems += gain; state.lastCollect = now;
     return gain;
   }
-  var api = {
+  function setAttributeData(paths, elements) {
+  if (Array.isArray(paths)) DEFAULT_PATHS = paths;
+  if (Array.isArray(elements)) DEFAULT_ELEMENTS = elements;
+}
+   var api = {
     TIERS: TIERS, PITY_TIERS: PITY_TIERS, LOW_TIERS: LOW_TIERS,
     defaultCfg: defaultCfg, placeholderCharacters: placeholderCharacters, parseCharacters: parseCharacters,
+    setAttributeData: setAttributeData,
     defaultInfo: defaultInfo,
     shopList: shopList, canBuy: canBuy, buy: buy,
     defaultBanners: defaultBanners, newState: newState, charMap: charMap, fragOf: fragOf,
@@ -2166,11 +2177,30 @@ document.addEventListener('keydown', function (e) {
 });
 
 
-load();
-applyTheme();
-renderTop();
-renderPull();
-imgInit().then(syncInit).then(function () { refreshAll(); });
+Promise.all([
+  fetch('./paths.json').then(function (r) {
+    if (!r.ok) throw new Error('Could not load paths.json');
+    return r.json();
+  }),
+  fetch('./elements.json').then(function (r) {
+    if (!r.ok) throw new Error('Could not load elements.json');
+    return r.json();
+  })
+]).then(function (data) {
+  E.setAttributeData(data[0], data[1]);
+}).catch(function (error) {
+  console.warn('Could not load external Paths and Elements. Using defaults.', error);
+}).then(function () {
+  load();
+  applyTheme();
+  renderTop();
+  renderPull();
+  imgInit().then(syncInit).then(function () {
+    refreshAll();
+  });
+});
+
+setInterval(renderTop, 15000);
 setInterval(renderTop, 15000);
 })();
 </script>
